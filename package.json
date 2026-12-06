@@ -1,6 +1,6 @@
 {
   "name": "dsh-file-menu",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "type": "module",
   "description": "Right-click or double-click a file name in the conversation to open it: the menu lists the applications that can open the file (the Shell's own \"Open with\" list) plus a dialog to choose another one, reveals the file in the file manager, and copies its absolute path. A double click opens it with its default application.",
   "main": "index.js",
@@ -22,6 +22,21 @@
   ],
   "icon": "./icon.svg",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mio-4396/dsh-file-menu.git"
+  },
+  "homepage": "https://github.com/mio-4396/dsh-file-menu#readme",
+  "bugs": {
+    "url": "https://github.com/mio-4396/dsh-file-menu/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "context-menu",
+    "open-with"
+  ],
   "engines": {
     "dsh": ">=0.2.0 <0.3.0"
   },
