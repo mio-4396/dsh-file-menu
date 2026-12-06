@@ -466,6 +466,15 @@ function registerRoutes(ctx, webServer) {
         const answer = await showDialog(target.path)
         return sendJson(res, 200, { ...target, ...answer })
       }
+      if (route === '/reveal' && req.method === 'POST') {
+        const { target } = await resolve()
+        if (target.ok !== true) return sendJson(res, 200, { revealed: false, ...target })
+        if (target.exists !== true) return sendJson(res, 200, { revealed: false, ...target, error: 'not-found' })
+        // A file opens the file manager with the file selected; a directory opens
+        // the file manager with that directory selected in its parent.
+        const revealed = await launch(...revealOpener(target.path))
+        return sendJson(res, 200, { revealed: revealed.ok === true, ...target, error: revealed.error })
+      }
       if (route === '/stat' && req.method === 'POST') {
         const { target } = await resolve()
         return sendJson(res, 200, target)

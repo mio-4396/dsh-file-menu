@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "File Context Menu",
-    "description": "Right-click a file name in the conversation to pick an application from its \"Open with\" list or choose another app in the system dialog, and copy its absolute path; double-click still opens it with the default application."
+    "description": "Right-click a file name in the conversation to pick an application from its \"Open with\" list or choose another app in the system dialog, reveal the file in the file manager, and copy its absolute path; double-click still opens it with the default application."
   }
 }

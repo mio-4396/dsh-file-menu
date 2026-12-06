@@ -52,6 +52,7 @@
           chooseOther: '选择其他应用…',
           loadingApps: '正在查找可用的应用…',
           defaultBadge: '默认',
+          reveal: '打开文件所在位置',
           copyFile: '复制文件',
           copy: '复制完整路径',
           copiedFile: '已复制文件',
@@ -67,6 +68,7 @@
           chooseOther: 'Choose another app…',
           loadingApps: 'Looking for applications…',
           defaultBadge: 'Default',
+          reveal: 'Show in file manager',
           copyFile: 'Copy file',
           copy: 'Copy full path',
           copiedFile: 'File copied',
@@ -692,6 +694,22 @@
         }
       }
 
+      /** Show the path in the desktop file manager, with the file selected. */
+      async function reveal(path) {
+        if (store.state.busy) return
+        store.update({ busy: true, note: '', tone: 'plain' })
+        try {
+          const answer = await post('/reveal', { path })
+          if (answer?.revealed === true) {
+            store.close()
+            return
+          }
+          store.update({ note: text('failed'), tone: 'error', busy: false })
+        } catch {
+          store.update({ note: text('failed'), tone: 'error', busy: false })
+        }
+      }
+
       async function copyPath(path) {
         try {
           await navigator.clipboard.writeText(path)
@@ -834,7 +852,7 @@
               ? 1
               : 0
         const estimatedWidth = 276
-        const estimatedHeight = 104 + appRows * 31 + (state.note === '' ? 0 : 22)
+        const estimatedHeight = 135 + appRows * 31 + (state.note === '' ? 0 : 22)
         const x = Math.max(8, Math.min(state.x, (window.innerWidth || 1024) - estimatedWidth - 8))
         const y = Math.max(8, Math.min(state.y, (window.innerHeight || 768) - estimatedHeight - 8))
 
@@ -856,6 +874,11 @@
             h(
               'div',
               { className: 'dsh-file-menu-items' },
+              item({
+                label: text('reveal'),
+                disabled: !ready(state) || state.busy === true,
+                onClick: () => void reveal(target),
+              }),
               item({
                 label: text('copyFile'),
                 disabled: !ready(state) || state.isFile !== true || state.busy === true,
