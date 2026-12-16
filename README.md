@@ -4,7 +4,7 @@
 
 ## 安装
 
-前提：DeepSeek Harness **0.2.x**。本插件声明 `engines.dsh = ">=0.2.0 <0.3.0"`，DSH 0.3 会按版本要求拒绝加载。
+前提：DeepSeek Harness。本插件不声明 `engines.dsh`，不设 DSH 版本限制（已在 0.2.2-rc.3 与 0.3.0-rc.3 上实测可加载）。
 
 在 DSH 里安装（已在隔离的 DSH home 里实跑通过：安装 + 启动约 9 秒）：
 
